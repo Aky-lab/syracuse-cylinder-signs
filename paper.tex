@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{135863}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries\color{ink} Three signed cylinder differences for the Syracuse distribution}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At every depth the three lifts of minus one have two positive normalized density differences and one negative difference. We give uniform intervals for all three and prove exponential convergence after a parity-dependent permutation. First hits of the odd 3u minus 1 map give a series with a certified tail. A signed sum on two consecutive Syracuse states then alternates in sign.
+\end{abstract}
+
+\section{The three lifts}
+Take independent exponents with $\Pr(e=j)=2^{-j}$ for $j\ge1$. Starting from zero, iterate $z\mapsto(3z+1)2^{-e}$ in the ternary integers. Let $f_i$ be $3^i$ times the mass function modulo $3^i$ after $i$ steps. The initial state disappears modulo this power. This is the Syracuse random variable of Tao \cite{tao}, expressed as a density relative to uniform residues. Valbuena \cite{val} studies lower bounds on unit cylinders. Our question concerns the signed change from a parent cylinder to each of its children. We use only the recursion
+\[
+ f_0=1,\quad f_{i+1}(y)=\sum_{e\ge1:\ 2^ey\equiv1\bmod3}
+ 3\cdot2^{-e} f_i((2^ey-1)/3).
+\]
+Indeed the new congruence fixes the previous state modulo $3^i$ when solvable. In particular $f_1(0),f_1(1),f_1(2)$ are $0,1,2$ by geometric summation.
+\begin{theorem}
+For $i\ge1$ put $Q=3^i$ and $D_i(a)=(2/3)^i(f_{i+1}-f_i)(aQ-1)$. In the order $a=0,(-1)^i,-(-1)^i$ the three values lie respectively in
+\[
+ (.696,.797),\qquad(-.987,-.871),\qquad(.140,.225).
+\]
+In this order the vector converges with exponentially small error.
+\end{theorem}
+For instance $f_i(-1)$ strictly increases. More precisely, if $L$ is the first limiting coordinate then $(2/3)^i f_i(-1)\to 2L$, by iterating the recursion $b_{i+1}=(2/3)(b_i+D_i(0))$ for this normalized sequence.
+
+\section{An expansion by first hits}
+Let $\chi(z)=(z\bmod 3)-1$, using residues $0,1,2$. On positive odd integers iterate $u\mapsto(3u-1)/2^e$ with $e$ the exact valuation. For each orbit first reaching 1 at time $k$, including the empty orbit, write $u$ for its origin and $d=\sum(e-1)$ for its excess. Then, with $b=a2^i\bmod 3$,
+\[
+ D_i(a)=\sum_{k\le i}2^{-d}\chi(b2^d-u),                                      \tag{1}
+\]
+where the sum includes all such origins. Indeed $f_1-f_0=\chi$. Apply the linear recursion $i$ times. At each reverse step one ternary digit is consumed, so the legal words at $aQ-1$ and at $-1$ agree. At $-1$ the previous states are negative odd integers, whose magnitudes are obtained by $u\mapsto (2^eu+1)/3$. At the end the shift from $-u$ is $a2^{i+d}$. Forward motion on magnitudes is deterministic and fixes 1, so a first hit pads uniquely with $e=1$ loops. Each normalized step costs $2^{1-e}$. This proves (1), with absolute convergence at finite depth by the geometric law.
+
+The empty word and $3\to1$ contribute $\chi(b-1)+\chi(b-3)/4$, namely $3/4,-1,1/4$. There is no predecessor of 3. Every other first hit starts in reverse with odd $e\ge5$. All preterminal states are at least 11, since 5 and 7 form a cycle and $9\to13\to19\to7$.
+
+\section{Bounding the omitted paths}
+Put $r=11/16$. On each forward step $u\to v$ before or into 1 we have $32u\le11(3u-1)=11\cdot2^ev$. Thus the origin is at most $2^d r^k$. For fixed $d$ the sum of weights for $k\ge h$ is at most $r^h/2$, since origins are distinct odd integers at least 11. In particular $d\ge\log_2 11+k\log_2(1/r)$.
+
+For $d=3j,3j+1,3j+2$ with $j\ge22$, ranks $k>j$ together cost at most $3r^{j+1}/2$. For smaller ranks put $t=3/4$. At rank $k$ the sum of $t^d$ is at most $t^4(1-t^2)^{-k}$ since only one parity is allowed at each step. Summing from 1 to $j$ gives at most $t^2(1-t^2)^{-j}$. Conversion to $2^{-d}$ costs a factor at most $(2t)^{-3j}$. Hence the whole tail from $d=66$ costs at most
+\[
+ 3r^{23}/(2(1-r))+t^2 q^{22}/(1-q),\qquad q=(2t)^{-3}/(1-t^2)=128/189.
+\]
+The same argument starting at any larger $j$ and the linear lower bound on $d$ prove the asserted exponential convergence in (1), since $b$ is fixed in each of the three positions.
+
+For $4\le d<17$ keep all paths with $k\le40$. In reverse, from state $u$ choose excess $l=e-1$ starting at 4 on the first step, subsequently at $(u\bmod3)-1$ unless $3\mid u$, when there is no step. Increment by two, stopping before the total reaches 17. Count each nonempty prefix. There are 329 paths. For each $b$ add their signed contributions through rank $\min(i,40)$ to the two initial terms. The least and greatest resulting values, in units of $2^{-16}$, are
+\[
+\begin{array}{c|rr}
+ b&\min&\max\\\hline
+0&47879&49932\\
+1&-62415&-59345\\
+2&11435&12483
+\end{array}
+\]
+The remaining cost in this range is at most $13r^{41}/2$.
+
+For $17\le d<66$ we only need upper counts. Initialize $F_0(d,u)=[d=0]$ for $0\le d<66$ and $0\le u<81$. For $1\le k\le40$ form
+\[
+ F_k(d,u)=\sum_l\max_{0\le w<81,\ w\equiv (2^{l+1}u+1)/3\bmod 27}F_{k-1}(d-l,w)
+\]
+using all subsequent-step choices $0\le l\le d$ above. The next residue is determined modulo 27, so induction gives an upper count uniformly over representatives. Let $A_k(d)$ use this same right side at $u=1$ with first-step choices only. The middle cost is at most
+\[
+ \sum_{d=17}^{65}\min_{0\le j\le40}
+ \left(2^{-d}\sum_{k=1}^j A_k(d)+r^{j+1}/2\right).
+\]
+The three omitted costs sum to less than $34221/10^6$ by rational arithmetic. Adding this tolerance in both directions to the table proves the theorem.
+
+\section{A pair of consecutive odd states}
+For $x=6Q-1$ and $y=4Q-1$ the ordinary Syracuse map sends $y$ to $x$ since $3y+1=2x$ with $x$ odd. In a sum of differences weighted by $1/(3z+1)$ their joint term, multiplied by $(3x+1)(2/3)^i$, is
+\[
+ D_i(6)+\frac{18Q-2}{12Q-2}D_i(4).
+\]
+The ratio exceeds $3/2$, so this is below $-.509$ at even depth and above $.906$ at odd depth. Both states belong to the same orbit component. This local cancellation gives no estimate on the total from other residues and no conclusion about convergence of Collatz orbits.
+
+\paragraph{Reproduction.} Run \texttt{python verify.py} with assertions enabled to reproduce the signed table and all three cost bounds. The tail proof above is analytic. See the
+\href{https://github.com/Aky-lab/syracuse-cylinder-signs/releases/tag/v1.0}{versioned source and checks}.
+\begin{thebibliography}{99}
+\bibitem{tao} T. Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi 10 (2022), e12. Numbering follows \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+\bibitem{val} L. Valbuena, \href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/positive-stationary-envelope.tex}{\emph{A positive semicontinuous density for the Syracuse stationary law}}, preprint, revision a7275d5, unit-cylinder corollary.
+
+\end{thebibliography}
+\paragraph{Contributions and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the proofs, wrote the paper and ran the checks. No human review is claimed.
+We welcome support from AI research laboratories for model access and computing time to extend the analysis and formal verification.
+\end{document}
