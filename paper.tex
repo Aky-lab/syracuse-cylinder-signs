@@ -43,10 +43,12 @@ Let $\chi(z)=(z\bmod 3)-1$, using residues $0,1,2$. On positive odd integers ite
 \]
 where the sum includes all such origins. Indeed $f_1-f_0=\chi$. Apply the linear recursion $i$ times. At each reverse step one ternary digit is consumed, so the legal words at $aQ-1$ and at $-1$ agree. At $-1$ the previous states are negative odd integers, whose magnitudes are obtained by $u\mapsto (2^eu+1)/3$. At the end the shift from $-u$ is $a2^{i+d}$. Forward motion on magnitudes is deterministic and fixes 1, so a first hit pads uniquely with $e=1$ loops. Each normalized step costs $2^{1-e}$. This proves (1), with absolute convergence at finite depth by the geometric law.
 
+To detail the correspondence, after $j$ common reverse steps the two states differ by $a3^{i-j}2^{e_1+\cdots+e_j}$, by induction using the affine recursion. For $j<i$ this is divisible by three, so exactly the same next exponents are legal. A step from $-v$ to $-u$ says precisely $3u-1=2^ev$. Oddness of $v$ forces the valuation to be exactly $e$. Reading backwards thus gives one deterministic forward path from $u$ to 1 in $i$ steps. Conversely a first hit at $k\le i$ extends uniquely by $i-k$ loops at 1, placed first in reverse order. These have unit weight and zero excess, so the endpoint test is $\chi(b2^d-u)$ and the product weight is $2^{-d}$.
+
 The empty word and $3\to1$ contribute $\chi(b-1)+\chi(b-3)/4$, namely $3/4,-1,1/4$. There is no predecessor of 3. Every other first hit starts in reverse with odd $e\ge5$. All preterminal states are at least 11, since 5 and 7 form a cycle and $9\to13\to19\to7$.
 
 \section{Bounding the omitted paths}
-Put $r=11/16$. On each forward step $u\to v$ before or into 1 we have $32u\le11(3u-1)=11\cdot2^ev$. Thus the origin is at most $2^d r^k$. For fixed $d$ the sum of weights for $k\ge h$ is at most $r^h/2$, since origins are distinct odd integers at least 11. In particular $d\ge\log_2 11+k\log_2(1/r)$.
+Exclude the two initial terms above. Put $r=11/16$. On each forward step $u\to v$ before or into 1 we have $32u\le11(3u-1)=11\cdot2^ev$ since $u\ge11$. Thus $u\le r2^{e-1}v$, and multiplying through to the endpoint 1 bounds the origin by $2^d r^k$. At fixed $d$, all origins with $k\ge h$ lie in $[11,2^dr^h]$. There are at most $2^dr^h/2$ odd integers in that interval. Determinism prevents duplicate origins even at different lengths. Each contributes at most $2^{-d}$ in absolute value, giving $r^h/2$ in total. In particular $d\ge\log_2 11+k\log_2(1/r)$.
 
 For $d=3j,3j+1,3j+2$ with $j\ge22$, ranks $k>j$ together cost at most $3r^{j+1}/2$. For smaller ranks put $t=3/4$. At rank $k$ the sum of $t^d$ is at most $t^4(1-t^2)^{-k}$ since only one parity is allowed at each step. Summing from 1 to $j$ gives at most $t^2(1-t^2)^{-j}$. Conversion to $2^{-d}$ costs a factor at most $(2t)^{-3j}$. Hence the whole tail from $d=66$ costs at most
 \[
@@ -63,7 +65,7 @@ For $4\le d<17$ keep all paths with $k\le40$. In reverse, from state $u$ choose 
 2&11435&12483
 \end{array}
 \]
-The remaining cost in this range is at most $13r^{41}/2$.
+To reproduce the table, start three integer counters at $2^{16}(3/4,-1,1/4)$. Each prefix $(k,d,u)$ adds $2^{16-d}\chi(b2^d-u)$ to counter $b$ at stage $k$. Record extrema after all additions of each stage from 1 to 40. The parity rule lists exactly the legal successors because $2\equiv-1\bmod3$. The remaining cost in this range is at most $13r^{41}/2$.
 
 For $17\le d<66$ we only need upper counts. Initialize $F_0(d,u)=[d=0]$ for $0\le d<66$ and $0\le u<81$. For $1\le k\le40$ form
 \[
@@ -81,10 +83,10 @@ For $x=6Q-1$ and $y=4Q-1$ the ordinary Syracuse map sends $y$ to $x$ since $3y+1
 \[
  D_i(6)+\frac{18Q-2}{12Q-2}D_i(4).
 \]
-The ratio exceeds $3/2$, so this is below $-.509$ at even depth and above $.906$ at odd depth. Both states belong to the same orbit component. This local cancellation gives no estimate on the total from other residues and no conclusion about convergence of Collatz orbits.
+This is a corollary of Theorem 1 with $Q=3^i$. Since $6\equiv0$ and $4\equiv1$ modulo three, the first term uses coordinate one, and the second uses coordinate two for even $i$ and three for odd $i$. The ratio exceeds $3/2$. The even upper bound is $.797-1.5(.871)=-.5095$ and the odd lower bound is $.696+1.5(.140)=.906$, both strict. Both states belong to the same orbit component. This local cancellation gives no estimate on the total from other residues and no conclusion about convergence of Collatz orbits.
 
 \paragraph{Reproduction.} Run \texttt{python verify.py} with assertions enabled to reproduce the signed table and all three cost bounds. The tail proof above is analytic. See the
-\href{https://github.com/Aky-lab/syracuse-cylinder-signs/releases/tag/v1.0}{versioned source and checks}.
+\href{https://github.com/Aky-lab/syracuse-cylinder-signs/releases/tag/v1.1}{versioned source and checks}. The \href{https://github.com/Aky-lab/syracuse-cylinder-signs/blob/v1.1/verify.py}{exact verifier} checks the prefix count, all six table entries, the combined error and the six strict interval bounds using rational arithmetic.
 \begin{thebibliography}{99}
 \bibitem{tao} T. Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi 10 (2022), e12. Numbering follows \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
 \bibitem{val} L. Valbuena, \href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/positive-stationary-envelope.tex}{\emph{A positive semicontinuous density for the Syracuse stationary law}}, preprint, revision a7275d5, unit-cylinder corollary.

@@ -37,4 +37,5 @@ for a,b in enumerate([Q(3,4),-1,Q(1,4)]):
     z=[b+sum(Q((a*2**d-v)%3-1,2**d) for k,d,v in small if k<=j) for j in range(1,K+1)]
     lo,hi=[(696,797),(-987,-871),(140,225)][a]
     assert Q(lo,1000)<min(z)-err and max(z)+err<Q(hi,1000)
+    assert (min(z)*65536,max(z)*65536)==[(47879,49932),(-62415,-59345),(11435,12483)][a]
     print(a,min(z),max(z),float(min(z)-err),float(max(z)+err))
